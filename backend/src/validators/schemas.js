@@ -1,0 +1,12 @@
+import { z } from 'zod';
+export const email = z.string().trim().email().max(254).transform((v) => v.toLowerCase());
+export const name = z.string().trim().min(20).max(60);
+export const address = z.string().trim().max(400).optional().default('');
+export const password = z.string().min(8).max(16).regex(/[A-Z]/, 'must contain an uppercase letter').regex(/[^A-Za-z0-9]/, 'must contain a special character');
+export const registerSchema = z.object({ name, email, address, password });
+export const loginSchema = z.object({ email, password: z.string().min(1) });
+export const userCreateSchema = z.object({ name, email, address, password, role: z.enum(['ADMIN','USER','STORE_OWNER']) });
+export const storeSchema = z.object({ name: z.string().trim().min(1).max(200), email: email.optional().or(z.literal('')), address: z.string().trim().min(1).max(400), ownerId: z.coerce.number().int().positive().nullable().optional() });
+export const ratingSchema = z.object({ rating: z.coerce.number().int().min(1).max(5) });
+export const changePasswordSchema = z.object({ currentPassword: z.string().min(1), newPassword: password });
+export const profileSchema = z.object({ name, email, address });
